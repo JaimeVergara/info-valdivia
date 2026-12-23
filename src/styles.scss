@@ -1,0 +1,21 @@
+// Paleta inspirada en Valdivia: selva valdiviana, ríos y niebla.
+:root {
+  --selva: #0f3b36;
+  --rio: #2f7f86;
+  --rio-claro: #8fc4c1;
+  --niebla: #eef4f1;
+  --fuente: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--niebla);
+  color: var(--selva);
+  font-family: var(--fuente);
+}
