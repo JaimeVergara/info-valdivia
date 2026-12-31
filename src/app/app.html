@@ -1,6 +1,28 @@
 <header class="cabecera">
-  <h1>Info Valdivia</h1>
-  <p>Región de Los Ríos, Chile</p>
+  <div class="marca">
+    <h1>Info Valdivia</h1>
+    <p>Región de Los Ríos, Chile</p>
+  </div>
+
+  <search class="busqueda">
+    <form class="buscador" (submit)="buscar($event, campo.value)">
+      <input
+        #campo
+        type="search"
+        name="lugar"
+        aria-label="Buscar un lugar en Valdivia"
+        placeholder="Busca un lugar, ej. Feria Fluvial"
+        autocomplete="off"
+        enterkeyhint="search"
+      />
+      <button type="submit">Buscar</button>
+    </form>
+    @if (lugar()) {
+      <button type="button" class="ver-ciudad" (click)="verCiudad(campo)">
+        Ver toda la ciudad
+      </button>
+    }
+  </search>
 </header>
 
 <main class="mapa">
@@ -10,10 +32,13 @@
     <path class="rio-orilla" d="M0 0H1440V12C1220 42 1040 -2 800 15S310 42 0 9Z" />
   </svg>
 
-  <iframe
-    title="Mapa de Google de la ciudad de Valdivia"
-    src="https://www.google.com/maps?ll=-39.8142,-73.2459&z=14&hl=es&output=embed"
-    referrerpolicy="no-referrer-when-downgrade"
-    allowfullscreen
-  ></iframe>
+  <!-- El iframe se recrea en cada búsqueda para no llenar el historial del botón Atrás -->
+  @for (url of [mapaUrl()]; track url) {
+    <iframe
+      title="Mapa de Google de la ciudad de Valdivia"
+      [src]="url"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+  }
 </main>

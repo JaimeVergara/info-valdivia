@@ -1,12 +1,42 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { App } from './app';
 
 describe('App', () => {
-  it('muestra el título y el mapa de Valdivia', async () => {
-    const fixture = TestBed.createComponent(App);
+  let fixture: ComponentFixture<App>;
+  let el: HTMLElement;
+
+  const mapa = () => new URL(el.querySelector('iframe')!.getAttribute('src')!);
+
+  const buscar = async (texto: string) => {
+    el.querySelector('input')!.value = texto;
+    el.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
     await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
+  };
+
+  beforeEach(async () => {
+    fixture = TestBed.createComponent(App);
+    el = fixture.nativeElement;
+    await fixture.whenStable();
+  });
+
+  it('muestra el título y el mapa de Valdivia', () => {
     expect(el.querySelector('h1')?.textContent).toContain('Info Valdivia');
-    expect(el.querySelector('iframe')?.getAttribute('src')).toContain('ll=-39.8142,-73.2459');
+    expect(mapa().searchParams.get('ll')).toBe('-39.8142,-73.2459');
+  });
+
+  it('busca un lugar dentro de Valdivia y codifica el texto', async () => {
+    await buscar('  Café & Ñandú  ');
+    expect(mapa().origin).toBe('https://www.google.com');
+    expect(mapa().searchParams.get('q')).toBe('Café & Ñandú, Valdivia, Chile');
+    expect(mapa().searchParams.get('output')).toBe('embed');
+  });
+
+  it('vuelve a la ciudad completa', async () => {
+    await buscar('Feria Fluvial');
+    el.querySelector<HTMLButtonElement>('.ver-ciudad')!.click();
+    await fixture.whenStable();
+    expect(mapa().searchParams.has('q')).toBe(false);
+    expect(el.querySelector('input')!.value).toBe('');
+    expect(el.querySelector('.ver-ciudad')).toBeNull();
   });
 });
