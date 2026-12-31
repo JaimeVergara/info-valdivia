@@ -4,6 +4,7 @@
   --rio: #2f7f86;
   --rio-claro: #8fc4c1;
   --niebla: #eef4f1;
+  --alerta: #a6321f;
   --fuente: 'Bricolage Grotesque', system-ui, sans-serif;
 }
 
@@ -11,6 +12,11 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+// Evita desplazar la página detrás de un panel abierto.
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {

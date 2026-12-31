@@ -1,0 +1,116 @@
+<dialog #panel aria-labelledby="admin-titulo">
+  <header>
+    <h2 id="admin-titulo">Administrar lugares</h2>
+    <button type="button" class="secundario" (click)="cerrar()">Cerrar</button>
+  </header>
+
+  <p class="nota">Los lugares se guardan solo en este navegador.</p>
+  <p class="aviso" role="status">{{ aviso() }}</p>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+    <h3>{{ editandoId() ? 'Editar lugar' : 'Agregar lugar' }}</h3>
+
+    <label for="nombre">Nombre</label>
+    <input
+      #nombre
+      id="nombre"
+      formControlName="nombre"
+      maxlength="80"
+      autocomplete="off"
+      [attr.aria-invalid]="conError('nombre')"
+      aria-describedby="nombre-error"
+    />
+    <p class="error" id="nombre-error">
+      @if (conError('nombre')) {
+        Escribe el nombre del lugar.
+      }
+    </p>
+
+    <label for="info">Información</label>
+    <textarea
+      #info
+      id="info"
+      formControlName="info"
+      rows="4"
+      maxlength="600"
+      [attr.aria-invalid]="conError('info')"
+      aria-describedby="info-error"
+    ></textarea>
+    <p class="error" id="info-error">
+      @if (conError('info')) {
+        Cuenta algo sobre el lugar.
+      }
+    </p>
+
+    <label for="categoria">Categoría</label>
+    <select id="categoria" formControlName="categoria">
+      @for (categoria of categorias; track categoria) {
+        <option [value]="categoria">{{ categoria }}</option>
+      }
+    </select>
+
+    <label for="direccion">Dirección (opcional)</label>
+    <input id="direccion" formControlName="direccion" maxlength="120" autocomplete="off" />
+
+    <label for="horario">Horario (opcional)</label>
+    <input id="horario" formControlName="horario" maxlength="120" autocomplete="off" />
+
+    <label for="web">Sitio web (opcional)</label>
+    <input
+      id="web"
+      formControlName="web"
+      inputmode="url"
+      maxlength="300"
+      autocomplete="off"
+      [attr.aria-invalid]="conError('web')"
+      aria-describedby="web-error"
+    />
+    <p class="error" id="web-error">
+      @if (conError('web')) {
+        Escribe una dirección web válida, ej. www.ejemplo.cl
+      }
+    </p>
+
+    <div class="acciones">
+      <button type="submit">{{ editandoId() ? 'Guardar cambios' : 'Agregar lugar' }}</button>
+      @if (editandoId()) {
+        <button type="button" class="secundario" (click)="limpiar()">Cancelar</button>
+      }
+    </div>
+  </form>
+
+  <section aria-labelledby="guardados-titulo">
+    <h3 id="guardados-titulo">Lugares guardados ({{ lugares.lista().length }})</h3>
+    <ul>
+      @for (lugar of lugares.lista(); track lugar.id) {
+        <li>
+          @if (porEliminar() === lugar.id) {
+            <span>¿Eliminar {{ lugar.nombre }}?</span>
+            <button type="button" class="peligro" (click)="eliminar(lugar)">Sí, eliminar</button>
+            <button type="button" class="secundario" (click)="porEliminar.set(null)">No</button>
+          } @else {
+            <span>{{ lugar.nombre }}</span>
+            <button
+              type="button"
+              class="secundario"
+              [attr.aria-label]="'Editar ' + lugar.nombre"
+              (click)="editar(lugar)"
+            >
+              Editar
+            </button>
+            <button
+              type="button"
+              class="secundario"
+              [attr.aria-label]="'Eliminar ' + lugar.nombre"
+              (click)="porEliminar.set(lugar.id)"
+            >
+              Eliminar
+            </button>
+          }
+        </li>
+      } @empty {
+        <li class="vacio">Todavía no hay lugares.</li>
+      }
+    </ul>
+  </section>
+</dialog>

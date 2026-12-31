@@ -1,0 +1,49 @@
+<section aria-labelledby="favoritos-titulo">
+  <h2 id="favoritos-titulo">Lugares favoritos</h2>
+
+  <ul>
+    @for (lugar of lugares.lista(); track lugar.id) {
+      <li>
+        <h3>{{ lugar.nombre }}</h3>
+        <p class="categoria">{{ lugar.categoria }}</p>
+        <p class="info">{{ lugar.info }}</p>
+        @if (lugar.direccion || lugar.horario) {
+          <dl>
+            @if (lugar.direccion) {
+              <div>
+                <dt>Dirección</dt>
+                <dd>{{ lugar.direccion }}</dd>
+              </div>
+            }
+            @if (lugar.horario) {
+              <div>
+                <dt>Horario</dt>
+                <dd>{{ lugar.horario }}</dd>
+              </div>
+            }
+          </dl>
+        }
+        <div class="acciones">
+          <button
+            type="button"
+            [attr.aria-label]="'Ver ' + lugar.nombre + ' en el mapa'"
+            (click)="verEnMapa.emit(lugar)"
+          >
+            Ver en el mapa
+          </button>
+          @if (lugar.web) {
+            <a
+              [href]="lugar.web"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="'Sitio web de ' + lugar.nombre"
+              >Sitio web</a
+            >
+          }
+        </div>
+      </li>
+    } @empty {
+      <li class="vacio">Todavía no hay lugares favoritos. Agrégalos desde “Administrar”.</li>
+    }
+  </ul>
+</section>

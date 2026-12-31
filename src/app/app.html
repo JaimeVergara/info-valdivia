@@ -1,4 +1,4 @@
-<header class="cabecera">
+<header class="cabecera" #cabecera>
   <div class="marca">
     <h1>Info Valdivia</h1>
     <p>Región de Los Ríos, Chile</p>
@@ -18,27 +18,44 @@
       <button type="submit">Buscar</button>
     </form>
     @if (lugar()) {
-      <button type="button" class="ver-ciudad" (click)="verCiudad(campo)">
-        Ver toda la ciudad
-      </button>
+      <div class="opciones">
+        @if (esFavorito()) {
+          <span>En tus favoritos</span>
+        } @else {
+          <button type="button" class="agregar-favorito" (click)="admin.abrir(lugar())">
+            Agregar a favoritos
+          </button>
+        }
+        <button type="button" class="ver-ciudad" (click)="verCiudad(campo)">
+          Ver toda la ciudad
+        </button>
+      </div>
     }
   </search>
+
+  <button type="button" class="administrar" (click)="admin.abrir()">Administrar</button>
 </header>
 
-<main class="mapa">
-  <!-- Los ríos de la ciudad: borde ondulado entre la cabecera y el mapa -->
-  <svg class="rio" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
-    <path class="rio-medio" d="M0 0H1440V24C1230 54 1050 8 810 26S320 54 0 20Z" />
-    <path class="rio-orilla" d="M0 0H1440V12C1220 42 1040 -2 800 15S310 42 0 9Z" />
-  </svg>
+<main>
+  <div class="mapa">
+    <!-- Los ríos de la ciudad: borde ondulado entre la cabecera y el mapa -->
+    <svg class="rio" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+      <path class="rio-medio" d="M0 0H1440V24C1230 54 1050 8 810 26S320 54 0 20Z" />
+      <path class="rio-orilla" d="M0 0H1440V12C1220 42 1040 -2 800 15S310 42 0 9Z" />
+    </svg>
 
-  <!-- El iframe se recrea en cada búsqueda para no llenar el historial del botón Atrás -->
-  @for (url of [mapaUrl()]; track url) {
-    <iframe
-      title="Mapa de Google de la ciudad de Valdivia"
-      [src]="url"
-      referrerpolicy="no-referrer-when-downgrade"
-      allowfullscreen
-    ></iframe>
-  }
+    <!-- El iframe se recrea en cada búsqueda para no llenar el historial del botón Atrás -->
+    @for (url of [mapaUrl()]; track url) {
+      <iframe
+        title="Mapa de Google de la ciudad de Valdivia"
+        [src]="url"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    }
+  </div>
+
+  <app-favoritos (verEnMapa)="verFavorito($event, campo, cabecera)" />
 </main>
+
+<app-admin #admin />

@@ -1,0 +1,157 @@
+dialog {
+  width: min(30rem, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--niebla);
+  color: var(--selva);
+
+  &::backdrop {
+    background: rgb(15 59 54 / 55%);
+  }
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.625rem;
+}
+
+h3 {
+  font-size: 1.1875rem;
+}
+
+.nota {
+  margin: 0.5rem 0 1.5rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin: 0.875rem 0 0.25rem;
+  font-weight: 500;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #6b8a86;
+  border-radius: 0.625rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+
+  &[aria-invalid='true'] {
+    border-color: var(--alerta);
+  }
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid var(--selva);
+  border-radius: 0.625rem;
+  background: var(--selva);
+  color: var(--niebla);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  &.secundario {
+    background: transparent;
+    color: var(--selva);
+    font-weight: 500;
+  }
+
+  &.peligro {
+    border-color: var(--alerta);
+    background: var(--alerta);
+    color: #fff;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--rio);
+  outline-offset: 2px;
+}
+
+.error {
+  margin: 0.25rem 0 0;
+  color: var(--alerta);
+
+  &:empty {
+    display: none;
+  }
+}
+
+// Siempre a la vista, aunque el panel esté desplazado.
+.aviso {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  border-radius: 0.625rem;
+  background: var(--selva);
+  color: var(--niebla);
+
+  &:not(:empty) {
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem;
+  }
+}
+
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+section {
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rio-claro);
+}
+
+ul {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+
+  span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

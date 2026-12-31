@@ -1,8 +1,5 @@
 :host {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
+  display: block;
 }
 
 .cabecera {
@@ -10,7 +7,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem 2rem;
+  gap: 1rem clamp(1rem, 3vw, 2rem);
   padding: 1.25rem clamp(1.25rem, 4vw, 3rem) 1rem;
   background: var(--selva);
   color: var(--niebla);
@@ -30,15 +27,27 @@
   }
 }
 
+.marca {
+  @media (max-width: 40rem) {
+    flex: 1;
+
+    p {
+      font-size: 1rem;
+    }
+  }
+}
+
 .busqueda {
   display: flex;
   flex: 0 1 28rem;
+  margin-left: auto;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.5rem;
 
   @media (max-width: 40rem) {
     flex-basis: 100%;
+    order: 1;
   }
 
   button {
@@ -90,6 +99,38 @@
   }
 }
 
+.administrar {
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid var(--rio-claro);
+  border-radius: 0.625rem;
+  background: none;
+  color: var(--niebla);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--niebla);
+    color: var(--selva);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--rio-claro);
+    outline-offset: 2px;
+  }
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+
+  span {
+    padding: 0.25rem 0;
+  }
+}
+
+.agregar-favorito,
 .ver-ciudad {
   padding: 0.25rem 0;
   border: 0;
@@ -103,11 +144,16 @@
   }
 }
 
+.agregar-favorito {
+  color: var(--niebla);
+  font-weight: 700;
+}
+
 .mapa {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 0;
+  // Deja asomar los lugares favoritos bajo el mapa.
+  height: clamp(22rem, 72vh, 54rem);
 
   iframe {
     flex: 1;
